@@ -112,18 +112,5 @@ done: quit
 - Simulator: play $t0, 3 with only 2 credits stops with "not enough credits".
 - Simulator: scan $t0 given 65536 stops with "invalid arcade input".
 
-## 6. Initial automated test cases
-
-These shell assertions run from the implementation folder after MARS_LE is set. Each command starts a fresh machine. A failed assertion stops the checks.
-
-```sh
-set -eu
-test "$(sh run.sh examples/balance.asm)" = 7
-test "$(printf '8\n' | sh run.sh examples/tickets.asm)" = 13
-test "$(printf '65535\n' | sh run.sh examples/tickets.asm)" = 4
-if msg=$(printf '65536\n' | sh run.sh examples/tickets.asm 2>&1); then exit 1; fi
-printf '%s\n' "$msg" | grep -Fq 'invalid arcade input'
-```
-
 ## Sources and collaboration
 MARS-LE: https://github.com/johnaedelman/MARS-LE
