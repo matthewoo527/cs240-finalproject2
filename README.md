@@ -114,7 +114,8 @@ done: quit
 
 ## 6. Initial automated test cases
 Run these checks from the Arcade project folder after setting MARS_LE. They cover a normal purchase, the largest valid input, and an invalid input.
-```
+
+```bash
 set -eu
 
 # Normal purchase: 10 credits minus 3 leaves 7.
