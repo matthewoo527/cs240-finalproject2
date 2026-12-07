@@ -119,23 +119,13 @@ The second spends exactly the remaining balance. It prints `1` if both
 checks pass and `0` if either balance is wrong.
 
 ```asm
-set $t0, 10       # Start with 10 credits
-play $t0, 3       # Test 1: balance should be 7
-set $t1, 7
-empty $t0, fail   # A zero balance here would be wrong
-save $t0, 0       # Keep the balance for the second test
+set $t0, 0
+coin $t0, 3       # Add 3 credits
+play $t0, 2       # Test 1: some credit should remain
+empty $t0, fail   # A zero balance here means failure
 
-# Add 65529 to the balance. Only 7 wraps to zero.
-set $t2, 0
-scan $t2          # Enter 65529 in Run I/O
-ticket $t0, $t2
-empty $t0, exact
-jump fail
-
-exact:
-load $t0, 0
-play $t0, 7       # Test 2: spending the last 7 should leave 0
-empty $t0, pass
+play $t0, 1       # Test 2: spend the last credit
+empty $t0, pass   # The balance should now be zero
 
 fail:
 set $t1, 0
