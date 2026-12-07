@@ -1,6 +1,12 @@
 # Arcade ASM — Custom Language Design
 
-Matthew Woo | CS 240 | Final Project Part 1
+Matthew Woo
+
+CS 240
+
+Final Project Part 1
+
+AI disclosure: I used ChatGPT to help me brainstorm and think of some instructions.
 
 ## 1. Goal and programming model
 
@@ -120,7 +126,4 @@ printf '%s\n' "$msg" | grep -Fq 'invalid arcade input'
 ```
 
 ## Sources and collaboration
-
-- Course materials: Module 14 assignment and the provided MARS-LE custom-language examples, including ExampleCustomLanguage.java and MarioKart.java.
-- MARS-LE: https://github.com/johnaedelman/MARS-LE
-- Matthew chose the arcade theme. ChatGPT helped draft the specification, source code, examples and tests.
+MARS-LE: https://github.com/johnaedelman/MARS-LE
