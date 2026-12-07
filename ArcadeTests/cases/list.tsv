@@ -1,0 +1,12 @@
+balance	Buy a game with 10 credits		output	7
+tickets	Add and reload prize tickets	8	output	13
+games	Loop until the balance is zero		output	3|2|1
+exact	Spend the exact balance		output	0
+free	Play a free game		output	2
+mask	Mask status bits		output	1
+memory	Use the last memory slot		output	42
+wrap	Wrap a 16-bit ticket total	65535	output	0
+negative	Reject negative input	-1	error	invalid arcade input
+large	Reject input above 65535	65536	error	invalid arcade input
+insufficient	Reject unaffordable game		error	not enough credits
+operand	Reject an extra operand		error	incorrectly formatted operands
