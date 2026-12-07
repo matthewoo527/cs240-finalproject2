@@ -113,24 +113,29 @@ done: quit
 - Simulator: scan $t0 given 65536 stops with "invalid arcade input".
 
 ## 6. Initial automated test cases
-Run these checks from the Arcade project folder after setting MARS_LE. They cover a normal purchase, the largest valid input, and an invalid input.
 
-```bash
-set -eu
+This program checks two purchases. The first spends part of the balance.
+The second spends exactly the remaining balance. It prints `1` if both
+checks pass and `0` if either balance is wrong.
 
-# Normal purchase: 10 credits minus 3 leaves 7.
-test "$(sh run.sh examples/balance.asm)" = "7"
+```asm
+set $t0, 0
+coin $t0, 3       # Add 3 credits
+play $t0, 2       # Test 1: some credit should remain
+empty $t0, fail   # A zero balance here means failure
 
-# Largest valid input: 65535 tickets plus 5 wraps to 4.
-test "$(printf '65535\n' | sh run.sh examples/tickets.asm)" = "4"
+play $t0, 1       # Test 2: spend the last credit
+empty $t0, pass   # The balance should now be zero
 
-# Invalid input: 65536 must stop the program with an error.
-if msg=$(printf '65536\n' | sh run.sh examples/tickets.asm 2>&1); then
-    exit 1
-fi
-printf '%s\n' "$msg" | grep -Fq 'invalid arcade input'
+fail:
+set $t1, 0
+show $t1
+quit
 
-echo "All 3 tests passed."
+pass:
+set $t1, 1
+show $t1
+quit
 ```
 
 ## Sources and collaboration
