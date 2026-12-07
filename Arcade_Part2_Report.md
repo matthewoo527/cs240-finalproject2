@@ -1,6 +1,10 @@
-# Arcade ASM — Part 2 demonstration and progress report
+# Arcade ASM, Final Project Part 2 demonstration and progress report
 
-Matthew Woo · CS 240
+Matthew Woo
+
+CS 240
+
+AI Disclosure: I used ChatGPT to help me build the test cases and build the automatic tests ArcadeTests.jar.
 
 ## Proof of concept
 
